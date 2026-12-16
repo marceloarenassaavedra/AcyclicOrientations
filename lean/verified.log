@@ -1,0 +1,265 @@
+Lean (version 4.15.0-rc1, arm64-apple-darwin23.6.0, commit ffac974dba79, Release)
+Mathlib bd681bc33a22201938feb3796dfad236496726dd | locked revisions checked 9
+SHA256 of named Lean sources 971cd8521432ac7e82c2615e2fe53b683e289222d33ec0e672f685b5c97caa86
+Clean build | -DwarningAsError=true | no existing AO binaries in LEAN_PATH
+[1/82] AO.Analysis OK
+[2/82] AO.Chain OK
+[3/82] AO.Orientation OK
+[4/82] AO.Sampling OK
+[5/82] AO.Rooted OK
+[6/82] AO.Accuracy OK
+[7/82] AO.Cut OK
+[8/82] AO.Profiles OK
+[9/82] AO.DiscreteLink OK
+[10/82] AO.ChainMix OK
+[11/82] AO.Estimation OK
+[12/82] AO.Average OK
+[13/82] AO.ProfileStat OK
+[14/82] AO.DiscretePSD OK
+[15/82] AO.ChainBudget OK
+[16/82] AO.RuntimeGap OK
+[17/82] AO.ContractCone OK
+[18/82] AO.ChainWarm OK
+[19/82] AO.Confidence OK
+[20/82] AO.Delete OK
+[21/82] AO.Frequency OK
+[22/82] AO.Projection OK
+[23/82] AO.Partition OK
+[24/82] AO.Flats OK
+[25/82] AO.ChainRound OK
+[26/82] AO.Stage OK
+[27/82] AO.General OK
+[28/82] AO.Simplify OK
+[29/82] AO.FlagContract OK
+[30/82] AO.Candidates OK
+[31/82] AO.RuntimeOperator OK
+[32/82] AO.GraphicBasic OK
+[33/82] AO.ChainArithmetic OK
+[34/82] AO.LayerMix OK
+[35/82] AO.Integration OK
+[36/82] AO.FlagRatio OK
+[37/82] AO.DirectTilt OK
+[38/82] AO.Reachability OK
+[39/82] AO.ChainCoins OK
+[40/82] AO.Algorithm OK
+[41/82] AO.LayerRun OK
+[42/82] AO.Star OK
+[43/82] AO.RuntimeUniform OK
+[44/82] AO.DirectBalance OK
+[45/82] AO.LayerCut OK
+[46/82] AO.RuntimeScan OK
+[47/82] AO.DirectSum OK
+[48/82] AO.LayerEnum OK
+[49/82] AO.GraphicExchange OK
+[50/82] AO.RuntimeCommute OK
+[51/82] AO.ChainEstimator OK
+[52/82] AO.RuntimePrep OK
+[53/82] AO.ConeLayers OK
+[54/82] AO.FlagBridge OK
+[55/82] AO.RuntimeStep OK
+[56/82] AO.GraphicConnected OK
+[57/82] AO.Result OK
+[58/82] AO.DirectCompare OK
+[59/82] AO.ExecPrep OK
+[60/82] AO.GraphicIncidence OK
+[61/82] AO.GraphicPair OK
+[62/82] AO.RuntimeDraw OK
+[63/82] AO.DiscreteFibre OK
+[64/82] AO.ExecWalkScan OK
+[65/82] AO.RuntimeCost OK
+[66/82] AO.ExecWalkStep OK
+[67/82] AO.DiscreteWeights OK
+[68/82] AO.ExecWalk OK
+[69/82] AO.RuntimeMeter OK
+[70/82] AO.DiscreteAdjacent OK
+[71/82] AO.FlagGap OK
+[72/82] AO.Finite OK
+[73/82] AO.Ordered OK
+[74/82] AO.ExecReturn OK
+[75/82] AO.RuntimeStage OK
+[76/82] AO.ExecRun OK
+[77/82] AO.RuntimeWidth OK
+[78/82] AO.ExecCorrect OK
+[79/82] AO.Fpras OK
+[80/82] AO.PaperAlgorithm OK
+[81/82] AO OK
+def AO.Orientation.Acyclic.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → AO.Orientation.Graph V E → (E → Bool) → Prop :=
+fun {V} {E} G s => ∀ (v : V), ¬Relation.TransGen (AO.Orientation.Arc G s) v v
+AO.Orientation.count_eq_acyclic.{u_1, u_2} {V : Type u_1} {E : Type u_2} (G : AO.Orientation.Graph V E) [Fintype E]
+  [Fintype V] : AO.Orientation.count G = ∑ s : E → Bool, if AO.Orientation.Acyclic G s then 1 else 0
+AO.Orientation.root_independent.{u_1, u_2} {V : Type u_1} {E : Type u_2} (G : AO.Orientation.Graph V E) {S : Set V}
+  {u v : V} [Fintype V] [Fintype E] (hu : u ∈ S) (hv : v ∈ S) : AO.Orientation.Z G S u = AO.Orientation.Z G S v
+AO.Orientation.average_cut.{u_1, u_2} {V : Type u_1} {E : Type u_2} (G : AO.Orientation.Graph V E) {S : Set V} {u : V}
+  [Fintype V] [Fintype E] (_hloop : AO.Orientation.Loopless G) (hu : u ∈ S) (he : 0 < AO.Orientation.edgeCount G S) :
+  ↑(AO.Orientation.Z G S u) =
+    ∑ W : AO.Orientation.Piece S u,
+      ↑(AO.Orientation.crossCount G S ↑W) / ↑(AO.Orientation.edgeCount G S) * ↑(AO.Orientation.Z G (S \ ↑W) u) *
+        ↑(AO.Orientation.Z G (↑W) (Exists.choose ⋯))
+AO.Orientation.cone_identity.{u_1, u_2} {V : Type u_1} {E : Type u_2} (G : AO.Orientation.Graph V E) [Fintype V]
+  [Fintype E] : AO.Orientation.Z (AO.Orientation.cone G) Set.univ none = AO.Orientation.count G
+AO.Profiles.shuffle_weight {xs ys : List ℕ} (hx : AO.Profiles.good xs) (hy : AO.Profiles.good ys) :
+  AO.Profiles.Z (AO.Profiles.shuffle xs ys) = AO.Profiles.weight xs * AO.Profiles.weight ys
+AO.Algorithm.total_flags {V E : Type} [Fintype V] [Fintype E] {n : ℕ} (G : AO.Orientation.Graph V E)
+  (hg : AO.Orientation.Loopless G) (avoid : V) {S : Set V} {u : V} (hu : u ∈ S) (hc : AO.Flats.Conn G S)
+  (he : AO.Flats.edges G S = Finset.univ) (hn : S.ncard = n + 1) :
+  ∑ z : AO.Flats.Flag G n, AO.Profiles.weight (AO.Flats.profile z) = ↑(AO.Orientation.Z G S u)
+AO.Algorithm.totals {V : Type} [Fintype V] {p n : ℕ} (G : AO.Orientation.Graph V (Fin p)) (hg : AO.Orientation.Simple G)
+  (hn : Fintype.card V = n + 1) : AO.Algorithm.Totals G n
+AO.Flats.Contraction.value_mean {V E D : Type} [Fintype E] [Fintype D] {H : AO.Orientation.Graph V E}
+  {K : AO.Orientation.Graph V D} (c : AO.Flats.Contraction H K) (hk : AO.Orientation.Loopless K) (n : ℕ)
+  [Nonempty (AO.Flats.Flag H (n + 1))] :
+  ∑ z : AO.Flats.Flag H (n + 1), (AO.Flats.prob H (n + 1)).p z * c.value z =
+    (∑ x : AO.Flats.Flag K n, AO.Profiles.weight (AO.Flats.profile x)) /
+      ∑ z : AO.Flats.Flag H (n + 1), AO.Profiles.weight (AO.Flats.profile z)
+AO.Flats.Contraction.value_bounds {V E D : Type} [Fintype E] [Fintype D] {H : AO.Orientation.Graph V E}
+  {K : AO.Orientation.Graph V D} (c : AO.Flats.Contraction H K) {n : ℕ} (hk : AO.Orientation.Loopless K)
+  (z : AO.Flats.Flag H (n + 1)) : 0 ≤ c.value z ∧ c.value z ≤ ↑(n + 1)
+AO.Algorithm.expected {p n : ℕ} {V : Type} [Fintype V] (G : AO.Orientation.Graph V (Fin p))
+  (hg : AO.Orientation.Simple G) (h : AO.Algorithm.Totals G n) (i : Fin p) :
+  AO.Orientation.R G i = 1 - ∑ z : AO.Algorithm.State G n i, (AO.Algorithm.π G hg h i).p z * AO.Algorithm.X G n i z
+AO.Sampling.confidence {p M : ℕ} {Ω : Fin p → Type} [(i : Fin p) → Fintype (Ω i)]
+  (P Q : (i : Fin p) → AO.Sampling.Law (Ω i)) (f : (i : Fin p) → Ω i → ℝ) (R : Fin p → ℝ) (A ε ξ n : ℝ) (hn : 0 < n)
+  (hM : 0 < M) (hf : ∀ (i : Fin p) (x : Ω i), 0 ≤ f i x ∧ f i x ≤ n)
+  (htv : ∀ (i : Fin p), ∑ x : Ω i, |(Q i).mass x - (P i).mass x| ≤ ξ / n) (hR : ∀ (i : Fin p), 1 / 2 ≤ R i ∧ R i ≤ 1)
+  (hmean : ∀ (i : Fin p), R i = 1 - (P i).avg (f i)) (hA : 0 < A) (htel : (∏ i : Fin p, R i) * A = 1)
+  (hε : 0 < ε ∧ ε ≤ 1) (hξ : 0 < ξ) (hbudget : ↑p * ξ ≤ ε / 8) (hs : 16 * ↑p * n ^ 2 ≤ ↑M * ξ ^ 2) :
+  ((AO.Sampling.experiment Q M).avg fun x => AO.Sampling.failure A ε (AO.Sampling.answer f x)) ≤ 1 / 4
+AO.Runtime.precision {p r a : ℕ} {V E : Type} [Fintype V] [Fintype E] {G : AO.Orientation.Graph V E}
+  (o : AO.Runtime.Order V E) (hg : AO.Orientation.Loopless G) [Nonempty (AO.Flats.Flag G r)] [Nonempty (Fin (r - 1))]
+  (hp : 0 < p) (hr : 2 ≤ r) (ha : 0 < a) (hm : 1 ≤ Fintype.card E) (start : AO.Flats.Flag G r)
+  (hw : 1 ≤ (↑(Fintype.card E) ^ r) ^ 2 * (AO.Flats.prob G r).p start)
+  (hgap :
+    AO.Chain.Gap (AO.Flats.prob G r) (AO.Chain.heat (AO.Flats.prob G r) AO.Flats.obs)
+      ↑(AO.Runtime.factor (Fintype.card E) r)) :
+  ∑ y : AO.Flats.Flag G r,
+      |(AO.Runtime.law o hg (AO.Runtime.digits p r (Fintype.card E) a) start
+                (AO.Runtime.rounds p r (Fintype.card E) a)).mass
+            y -
+          (AO.Flats.prob G r).p y| ≤
+    AO.Estimator.precision p (↑a)⁻¹ / ↑r
+AO.Ordered.close_law {V : Type} [Fintype V] {p n : ℕ} (G : AO.Orientation.Graph V (Fin p))
+  (hg : AO.Orientation.Simple G) (hp : 0 < p) (hn : Fintype.card V = n + 1)
+  (o : (i : Fin p) → AO.Runtime.Order (Option V) (Option (Fin (p - (↑i + 1))) ⊕ V))
+  (start : (i : Fin p) → AO.Algorithm.State G n i) (a : ℕ) (ha : 0 < a) (i : Fin p) :
+  ∑ y : AO.Algorithm.State G n i,
+      |(AO.Ordered.lawAt G hg hp hn o start a i).mass y - (AO.Algorithm.targetLaw G hg hn i).p y| ≤
+    AO.Estimator.precision p (↑a)⁻¹ / ↑(Fintype.card V)
+AO.Runtime.step_width {V E : Type} [Fintype V] [Fintype E] {G : AO.Orientation.Graph V E} {r : ℕ}
+  (o : AO.Runtime.Order V E) (x : AO.Flats.Flag G r) (hg : AO.Orientation.Loopless G) [Nonempty (Fin (r - 1))] (p a : ℕ)
+  (i : Fin (r - 1)) (j : Fin (AO.Runtime.support o x).length) (k : ℕ) :
+  let m := Fintype.card E;
+  let b := AO.Runtime.digits p r m a;
+  let U := 2 ^ AO.Runtime.width p r m a;
+  let d := AO.Runtime.sparseDen o x hg;
+  let s := AO.Runtime.sparseSite o x hg i;
+  let t := (AO.Runtime.ticketEval o x hg i j).value;
+  0 < s ∧
+    s ≤ AO.Runtime.baseDen o x hg ∧
+      AO.Runtime.baseDen o x hg ≤ d ∧
+        d < U ∧
+          t ≤ s ∧
+            t * (AO.Runtime.baseDen o x hg / s) ≤ AO.Runtime.sparseNum o x hg j ∧
+              AO.Runtime.sparseNum o x hg j ≤ d ∧
+                AO.Runtime.sparsePrefix o x hg k ≤ d ∧
+                  2 ^ b * AO.Runtime.sparsePrefix o x hg k < U ∧ AO.Runtime.edge o x hg b k < U ∧ 2 ^ b < U
+AO.Runtime.answer_width {V : Type} [Fintype V] {p n : ℕ} (G : AO.Orientation.Graph V (Fin p)) (hp : 0 < p)
+  (hn : Fintype.card V = n + 1) (a m : ℕ) (ha : 0 < a) (i : Fin p)
+  (z : (j : Fin p) → Fin (AO.Runtime.restarts p (n + 1) a) → AO.Algorithm.State G n j) :
+  let U := 2 ^ AO.Runtime.width p (n + 1) m a;
+  2 * AO.Algorithm.Arithmetic.meanNum G i (z i) < U ∧
+    AO.Algorithm.Arithmetic.ratioDen G (AO.Runtime.restarts p (n + 1) a) < U ∧
+      AO.Algorithm.Arithmetic.ratioNum G i (z i) < U ∧
+        0 < AO.Algorithm.Arithmetic.resultDen G z ∧
+          AO.Algorithm.Arithmetic.resultDen G z ≤
+              AO.Algorithm.Arithmetic.resultNum G (AO.Runtime.restarts p (n + 1) a) ∧
+            AO.Algorithm.Arithmetic.resultNum G (AO.Runtime.restarts p (n + 1) a) < U
+AO.Discrete.flag_gap {V E : Type} [Fintype E] {G : AO.Orientation.Graph V E} {r : ℕ} [Nonempty (AO.Flats.Flag G r)]
+  (hg : AO.Orientation.Loopless G) (hr : 2 ≤ r) :
+  AO.Chain.Gap (AO.Flats.prob G r) (AO.Chain.heat (AO.Flats.prob G r) AO.Flats.obs)
+    (16 * ↑(Fintype.card E) ^ 3 * ↑(r - 1))
+AO.Ordered.success {V : Type} [Fintype V] {p n : ℕ} (G : AO.Orientation.Graph V (Fin p)) (hg : AO.Orientation.Simple G)
+  (hp : 0 < p) (hn : Fintype.card V = n + 1)
+  (o : (i : Fin p) → AO.Runtime.Order (Option V) (Option (Fin (p - (↑i + 1))) ⊕ V))
+  (start : (i : Fin p) → AO.Algorithm.State G n i) (a : ℕ) (ha : 0 < a) :
+  (∑ u : AO.Ordered.Tape G a n,
+        AO.Sampling.failure (↑(AO.Orientation.count G)) (↑a)⁻¹
+          (AO.Ordered.value (AO.Ordered.output G hg o start a u))) /
+      ↑(Fintype.card (AO.Ordered.Tape G a n)) ≤
+    1 / 4
+AO.Runtime.run_bound {V : Type} [Fintype V] {p n : ℕ} (G : AO.Orientation.Graph V (Fin p))
+  (hg : AO.Orientation.Simple G) (hn : Fintype.card V = n + 1)
+  (o : (i : Fin p) → AO.Runtime.Order (Option V) (Option (Fin (p - (↑i + 1))) ⊕ V))
+  (start : (i : Fin p) → AO.Algorithm.State G n i) (a : ℕ) (u : AO.Ordered.Tape G a n) (P : ℕ) (hp : p ≤ P) :
+  (AO.Runtime.run G hg o start a u P).value = AO.Ordered.output G hg o start a u ∧
+    (AO.Runtime.run G hg o start a u P).ops ≤ AO.Runtime.poly P (Fintype.card V) a
+AO.Runtime.poly_degree : ∃ d, ∀ (P r a : ℕ), AO.Runtime.poly P r a ≤ (P + r + a + 2) ^ d
+AO.Exec.run {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] (o : AO.Runtime.Order V E)
+  (F : AO.Orientation.Graph V E) (num den : ℕ) (u : AO.Exec.Coins o F (AO.Accuracy.ceiling num den)) : ℕ × ℕ
+AO.Exec.fpras :
+  ∃ d,
+    ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V] (o : AO.Runtime.Order V E)
+      (F : AO.Orientation.Graph V E) (u v : ℕ),
+      0 < u →
+        u ≤ v →
+          let a := AO.Accuracy.ceiling u v;
+          let B := (Fintype.card E + Fintype.card V + a + 2) ^ d;
+          ↑a ≤ 1 + (↑u / ↑v)⁻¹ ∧
+            (v + u - 1).size ≤ v.size + 1 ∧
+              u.size ≤ v.size ∧
+                Fintype.card (AO.Exec.Coins o F a) = 2 ^ AO.Exec.coinCount o F a ∧
+                  AO.Exec.coinCount o F a ≤ B ∧
+                    4 *
+                          (Finset.filter
+                              (fun t =>
+                                ↑u / ↑v * ↑(AO.Orientation.count F) <
+                                  |AO.Ordered.value (AO.Exec.run o F u v t) - ↑(AO.Orientation.count F)|)
+                              Finset.univ).card ≤
+                        2 ^ AO.Exec.coinCount o F a ∧
+                      ∀ (t : AO.Exec.Coins o F a),
+                        (AO.Exec.evaluateMeter o F u v t).value = AO.Exec.run o F u v t ∧
+                          0 < (AO.Exec.run o F u v t).2 ∧
+                            (AO.Exec.run o F u v t).1.size ≤ B ∧
+                              (AO.Exec.run o F u v t).2.size ≤ B ∧
+                                (AO.Exec.evaluateMeter o F u v t).ops ≤ B + 128 * (v.size + 2) ^ 2
+AO.Paper.acyclic_orientations_fpras :
+  ∃ d,
+    ∀ {V E : Type} [inst : Fintype V] [inst_1 : Fintype E] [inst_2 : DecidableEq V] (o : AO.Runtime.Order V E)
+      (G : AO.Orientation.Graph V E) (u v : ℕ),
+      0 < u →
+        u ≤ v →
+          let ε := ↑u / ↑v;
+          let a := AO.Accuracy.ceiling u v;
+          let B := (Fintype.card E + Fintype.card V + a + 2) ^ d;
+          let A := ↑(∑ s : E → Bool, if AO.Orientation.Acyclic G s then 1 else 0);
+          let z := AO.Exec.run o G u v;
+          ↑a ≤ 1 + ε⁻¹ ∧
+            Fintype.card (AO.Exec.Coins o G a) = 2 ^ AO.Exec.coinCount o G a ∧
+              AO.Exec.coinCount o G a ≤ B ∧
+                3 / 4 ≤
+                    ↑(Finset.filter
+                            (fun t =>
+                              (1 - ε) * A ≤ ↑(AO.Paper.quotient (z t)) ∧ ↑(AO.Paper.quotient (z t)) ≤ (1 + ε) * A)
+                            Finset.univ).card /
+                      ↑(Fintype.card (AO.Exec.Coins o G a)) ∧
+                  ∀ (t : AO.Exec.Coins o G a),
+                    (AO.Exec.evaluateMeter o G u v t).value = z t ∧
+                      0 < (z t).2 ∧
+                        (z t).1.size ≤ B ∧
+                          (z t).2.size ≤ B ∧ (AO.Exec.evaluateMeter o G u v t).ops ≤ B + 128 * (v.size + 2) ^ 2
+'AO.Orientation.count_eq_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AO.Discrete.flag_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AO.Runtime.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AO.Exec.fpras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AO.Paper.acyclic_orientations_fpras' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT OK | modules 81 | theorem declarations 1168 | axioms [propext, Quot.sound, Classical.choice]
+
+[82/82] Audit OK
+Running executable checks in Demo.lean
+(1, 1)
+(0, 1)
+[[], [2], [0, 1, 2]]
+[[0], [0], [1], [1], [1], [2], [2], [2]]
+(36, 18)
+2876634877132800
+VERIFIED | all modules compiled | audit passed | demo passed
